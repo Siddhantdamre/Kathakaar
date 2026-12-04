@@ -27,3 +27,13 @@ jobs:
       - run: python -m kathakaar kb-audit
       - run: python -m kathakaar fit-multimodal
       - run: python -m kathakaar validate-multimodal
+
+  linter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Claim linter tests and mutation benchmark gates
+        run: node --test docs/engine.test.mjs

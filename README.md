@@ -1,9 +1,45 @@
 # Kathakaar
 
-[![Live demo](https://img.shields.io/badge/Live_demo-storytelling_studio-E8B04B?style=for-the-badge&logo=githubpages)](https://siddhantdamre.github.io/Kathakaar/)
-[![Also: claim linter](https://img.shields.io/badge/also-claim_linter-8B6DFF?style=for-the-badge)](https://siddhantdamre.github.io/Kathakaar/linter.html)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**Provenance-first retrieval and grounded storytelling: every claim links to evidence, and the system refuses when the evidence is not there.**
 
+[![Live demo](https://img.shields.io/badge/Live_demo-storytelling_studio-E8B04B?style=for-the-badge&logo=githubpages)](https://siddhantdamre.github.io/Kathakaar/) [![Claim linter](https://img.shields.io/badge/also-claim_linter-8B6DFF?style=for-the-badge)](https://siddhantdamre.github.io/Kathakaar/linter.html)
+[![CI](https://github.com/Siddhantdamre/Kathakaar/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddhantdamre/Kathakaar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Kathakaar is a provenance-first retrieval and claim-verification system. Its
+[public browser app](https://siddhantdamre.github.io/Kathakaar/) lets an editor
+paste a factual draft plus its allowed sources, then maps each claim to the
+strongest evidence span and flags unsupported numbers, dates, entities, and
+terms before publication. The analysis runs locally in the browser.
+
+The Python research system also turns a place, topic, or cultural image into a
+narrative whose factual claims remain linked to retrieved evidence. Version 3 adds normalized
+knowledge ingestion, rights and attribution auditing, typed image/audio/video
+assets, hybrid text-media retrieval, optional pretrained SigLIP embeddings,
+guarded generative AI, PostgreSQL persistence, and Qdrant vector export.
+
+The maintained system is deliberately hybrid. Deterministic provenance and
+abstention rules surround pretrained neural components; no model is allowed to
+invent evidence or silently substitute a source from the wrong place.
+
+## We measure our own linter: a mutation benchmark
+
+The browser claim linter ([try it](https://siddhantdamre.github.io/Kathakaar/linter.html)) checks each claim against the sources you provide. Rather than assert that it works, `docs/linter-bench/` attacks it: 44 hand-written cases over fictional sources, where each mutant changes exactly one fact in an otherwise faithful claim. A mutant must not come back as "supported".
+
+| Mutation | Example | Caught before | Caught now |
+|---|---|--:|--:|
+| Changed number or year | 1887 → 1878 | 5/5 | 5/5 |
+| Swapped or misspelled name | Corvey → Corvin | 1/6 | 6/6 |
+| Negation added or removed | "never damaged" → "damaged" | 0/5 | 5/5 |
+| Quantity direction | "more than" → "fewer than" | 1/5 | 5/5 |
+| Number written as a word | twentieth → nineteenth century | 1/4 | 4/4 |
+| **All mutants** | | **8/25 (32%)** | **25/25 (100%)** |
+
+```bash
+node docs/linter-bench/run.mjs      # prints this table from the live engine
+node --test docs/engine.test.mjs    # also enforces the gates in CI
+```
+
+How to read it: the baseline was run on the unchanged engine and committed first (see the git history), then the engine was fixed. The "before" lexical-overlap engine accepted negated claims and single-word name swaps whenever the surrounding words matched. The mutation classes were chosen before the first run, but the suite is small, hand-written and in-sample for the fixes, so treat 100% as "the known failure modes are closed", not as a general accuracy figure. The honest weakness is on the other side: **light paraphrase is mostly held for review** (1 of 5 paraphrased true claims is accepted), because the linter is lexical. That is deliberately the safe direction for a publish gate, and it did not change.
 
 ## Quickstart (30s)
 ```bash
@@ -23,28 +59,6 @@ the place's sources (`invention` vs `wrong-place` refusals) and reports an hones
 `relevance_score` separate from `grounding_score`. On a 29-case diagnostic set
 the **false-accept rate is 0.00** (refusal precision/recall 1.00). Method and
 limitations: [`docs/evaluation/refusal_v1.md`](docs/evaluation/refusal_v1.md).
-
-Provenance-first multimodal cultural retrieval and grounded storytelling.
-
-[![CI](https://github.com/Siddhantdamre/Kathakaar/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddhantdamre/Kathakaar/actions/workflows/ci.yml)
-[![Live Claim Linter](https://img.shields.io/badge/Live_claim_linter-open-5F46A8?style=for-the-badge&logo=githubpages)](https://siddhantdamre.github.io/Kathakaar/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-Kathakaar is a provenance-first retrieval and claim-verification system. Its
-[public browser app](https://siddhantdamre.github.io/Kathakaar/) lets an editor
-paste a factual draft plus its allowed sources, then maps each claim to the
-strongest evidence span and flags unsupported numbers, dates, entities, and
-terms before publication. The analysis runs locally in the browser.
-
-The Python research system also turns a place, topic, or cultural image into a
-narrative whose factual claims remain linked to retrieved evidence. Version 3 adds normalized
-knowledge ingestion, rights and attribution auditing, typed image/audio/video
-assets, hybrid text-media retrieval, optional pretrained SigLIP embeddings,
-guarded generative AI, PostgreSQL persistence, and Qdrant vector export.
-
-The maintained system is deliberately hybrid. Deterministic provenance and
-abstention rules surround pretrained neural components; no model is allowed to
-invent evidence or silently substitute a source from the wrong place.
 
 ## Recruiter Quick Look
 

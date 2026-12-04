@@ -58,3 +58,27 @@ test("rejects analysis without usable sources", () => {
     /source/i,
   );
 });
+
+import { runBenchmark } from "./linter-bench/run.mjs";
+
+test("negation flips are not accepted as supported", () => {
+  const result = analyzeDraft(
+    "The library was damaged by the great fire of 1921.",
+    [{ title: "t", text: "The library was never damaged by the great fire of 1921." }],
+  );
+  assert.notEqual(result.claims[0].status, "supported");
+  assert.match(result.claims[0].reason, /Negation/);
+});
+
+test("spelled-out numbers are compared like digits", () => {
+  const src = [{ title: "t", text: "The west wing was added in the twentieth century." }];
+  assert.notEqual(analyzeDraft("The west wing was added in the nineteenth century.", src).claims[0].status, "supported");
+  assert.equal(analyzeDraft("The west wing was added in the twentieth century.", src).claims[0].status, "supported");
+});
+
+test("mutation benchmark gates (see docs/linter-bench)", () => {
+  const b = runBenchmark();
+  assert.ok(b.mutantCatchRate >= 0.9, `mutant catch rate ${b.mutantCatchRate}`);
+  assert.equal(b.faithfulAcceptRate, 1, "faithful claims must stay accepted");
+  assert.ok(b.paraphraseAcceptRate >= 0.2, "paraphrase acceptance must not regress below the 0.20 baseline");
+});
