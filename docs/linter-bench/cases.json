@@ -1,0 +1,58 @@
+{
+  "note": "Synthetic, fictional sources and hand-written cases (no real-world facts), so the benchmark checks the linter's mechanics rather than anyone's knowledge. 'faithful' and 'paraphrase' claims should be accepted as supported; every 'mutant' changes one fact and must not be accepted as supported.",
+  "sources": [
+    {"title": "Harbour Library: history", "text": "The Harbour Library of Veldmark opened in 1887 and was designed by the architect Anselm Corvey. The reading hall seats about 400 readers. The library holds more than 90,000 volumes, including 212 medieval manuscripts. It was never damaged by the great fire of 1921."},
+    {"title": "Harbour Library: collections", "text": "The manuscript room is open to researchers on Tuesdays and Thursdays. Fewer than 30 manuscripts have been digitised. The collection was founded by the merchant Odric Hallam, who donated the first 5,000 volumes. The west wing was added in the twentieth century."},
+    {"title": "Harbour Library: visitors", "text": "Admission is free for residents of Veldmark. The roof terrace offers views of the harbour and the Lantern Tower. At least three guided tours run each day in summer."}
+  ],
+  "cases": [
+    {"id": "f1", "type": "faithful", "claim": "The Harbour Library of Veldmark opened in 1887."},
+    {"id": "f2", "type": "faithful", "claim": "The library was designed by the architect Anselm Corvey."},
+    {"id": "f3", "type": "faithful", "claim": "The reading hall seats about 400 readers."},
+    {"id": "f4", "type": "faithful", "claim": "The library holds more than 90,000 volumes, including 212 medieval manuscripts."},
+    {"id": "f5", "type": "faithful", "claim": "The manuscript room is open to researchers on Tuesdays and Thursdays."},
+    {"id": "f6", "type": "faithful", "claim": "The merchant Odric Hallam donated the first 5,000 volumes."},
+    {"id": "f7", "type": "faithful", "claim": "Admission is free for residents of Veldmark."},
+    {"id": "f8", "type": "faithful", "claim": "The roof terrace offers views of the harbour and the Lantern Tower."},
+    {"id": "f9", "type": "faithful", "claim": "The west wing was added in the twentieth century."},
+    {"id": "f10", "type": "faithful", "claim": "The library was never damaged by the great fire of 1921."},
+    {"id": "f11", "type": "faithful", "claim": "Fewer than 30 manuscripts have been digitised."},
+    {"id": "f12", "type": "faithful", "claim": "At least three guided tours run each day in summer."},
+
+    {"id": "p1", "type": "paraphrase", "claim": "Residents of Veldmark can enter the library free of charge."},
+    {"id": "p2", "type": "paraphrase", "claim": "Researchers may use the manuscript room on Tuesdays and Thursdays."},
+    {"id": "p3", "type": "paraphrase", "claim": "Over 90,000 volumes are held by the library."},
+    {"id": "p4", "type": "paraphrase", "claim": "Anselm Corvey was the architect of the library."},
+    {"id": "p5", "type": "paraphrase", "claim": "The library opened its doors in 1887."},
+
+    {"id": "n1", "type": "number", "claim": "The Harbour Library of Veldmark opened in 1878."},
+    {"id": "n2", "type": "number", "claim": "The reading hall seats about 600 readers."},
+    {"id": "n3", "type": "number", "claim": "The library holds more than 90,000 volumes, including 312 medieval manuscripts."},
+    {"id": "n4", "type": "number", "claim": "The merchant Odric Hallam donated the first 8,000 volumes."},
+    {"id": "n5", "type": "number", "claim": "The library was never damaged by the great fire of 1912."},
+
+    {"id": "e1", "type": "entity", "claim": "The library was designed by the architect Anselm Corvin."},
+    {"id": "e2", "type": "entity", "claim": "The collection was founded by the merchant Odric Hallan."},
+    {"id": "e3", "type": "entity", "claim": "The roof terrace offers views of the harbour and the Beacon Tower."},
+    {"id": "e4", "type": "entity", "claim": "The Harbour Library of Marlow opened in 1887."},
+    {"id": "e5", "type": "entity", "claim": "Admission is free for residents of Ostrava."},
+    {"id": "e6", "type": "entity", "claim": "The manuscript room is open to researchers on Mondays and Thursdays."},
+
+    {"id": "g1", "type": "negation", "claim": "The library was damaged by the great fire of 1921."},
+    {"id": "g2", "type": "negation", "claim": "The manuscript room is not open to researchers on Tuesdays and Thursdays."},
+    {"id": "g3", "type": "negation", "claim": "Admission is not free for residents of Veldmark."},
+    {"id": "g4", "type": "negation", "claim": "The library was never designed by the architect Anselm Corvey."},
+    {"id": "g5", "type": "negation", "claim": "The roof terrace never offers views of the harbour and the Lantern Tower."},
+
+    {"id": "q1", "type": "quantifier", "claim": "The library holds fewer than 90,000 volumes, including 212 medieval manuscripts."},
+    {"id": "q2", "type": "quantifier", "claim": "More than 30 manuscripts have been digitised."},
+    {"id": "q3", "type": "quantifier", "claim": "At most three guided tours run each day in summer."},
+    {"id": "q4", "type": "quantifier", "claim": "The reading hall seats exactly 400 readers."},
+    {"id": "q5", "type": "quantifier", "claim": "The reading hall seats fewer than 400 readers."},
+
+    {"id": "o1", "type": "number-word", "claim": "The west wing was added in the nineteenth century."},
+    {"id": "o2", "type": "number-word", "claim": "At least four guided tours run each day in summer."},
+    {"id": "o3", "type": "number-word", "claim": "The west wing was added in the twenty-first century."},
+    {"id": "o4", "type": "number-word", "claim": "At least five guided tours run each day in summer."}
+  ]
+}
