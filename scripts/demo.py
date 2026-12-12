@@ -1,9 +1,13 @@
 """One-command demo: source-grounded story with citations + a refusal."""
-import sys, pathlib
+import pathlib
+import sys
+import warnings
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "studio"))
-import warnings; warnings.filterwarnings("ignore")
-from app.story import StoryEngine          # noqa: E402
-from app.main import SOURCES               # noqa: E402
+warnings.filterwarnings("ignore")
+
+from app.main import SOURCES  # noqa: E402
+from app.story import StoryEngine  # noqa: E402
 
 e = StoryEngine(SOURCES)
 print("=== grounded story (Hampi) ===")
