@@ -1,0 +1,2 @@
+# Benchmark and knowledge files are rebuilt by scripts and checked byte-for-byte in CI.
+*.jsonl text eol=lf

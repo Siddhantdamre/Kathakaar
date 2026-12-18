@@ -145,6 +145,38 @@ EXTRA_QUERIES: list[dict[str, Any]] = [
         "expected_source_ids": [],
         "theme": "fiction",
         "should_abstain": True,
+    },    # Near-domain adversarial embellishments (docs/evaluation/adversarial_v3.md).
+    {
+        "id": "adv-01",
+        "query": "hidden underground vault of gold beneath the Hampi bazaar",
+        "place": "Hampi, India",
+        "expected_source_ids": [],
+        "theme": "legend",
+        "should_abstain": True,
+    },
+    {
+        "id": "adv-02",
+        "query": "the Taj Mahal marble was imported from Antarctica",
+        "place": "Agra, India",
+        "expected_source_ids": [],
+        "theme": "materials",
+        "should_abstain": True,
+    },
+    {
+        "id": "adv-03",
+        "query": "Sankore Mosque has a secret radio tower",
+        "place": "Timbuktu, Mali",
+        "expected_source_ids": [],
+        "theme": "technology",
+        "should_abstain": True,
+    },
+    {
+        "id": "adv-04",
+        "query": "the stone chariot wheels were powered by steam",
+        "place": "Hampi, India",
+        "expected_source_ids": [],
+        "theme": "engineering myth",
+        "should_abstain": True,
     },
 ]
 
@@ -160,6 +192,7 @@ def write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
     path.write_text(
         "".join(json.dumps(record, separators=(",", ":")) + "\n" for record in records),
         encoding="utf-8",
+        newline="\n",
     )
 
 

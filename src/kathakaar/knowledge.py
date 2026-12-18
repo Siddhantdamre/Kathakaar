@@ -158,6 +158,7 @@ class KnowledgeBase:
                 for document in self.documents
             ),
             encoding="utf-8",
+            newline="\n",
         )
         return output_path
 

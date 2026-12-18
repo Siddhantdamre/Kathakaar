@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 from dataclasses import replace
-from datetime import date
 from pathlib import Path
 
 from kathakaar.knowledge import (
@@ -17,6 +16,9 @@ from kathakaar.knowledge import (
 from kathakaar.schemas import MediaAsset, SourceDocument, source_document_from_dict
 
 ROOT = Path(__file__).resolve().parents[1]
+# Corpus summaries carry no retrieval date of their own. Use the date the corpus
+# was frozen, not today's date, so an offline rebuild is byte-identical.
+CORPUS_SNAPSHOT_DATE = "2026-06-13"
 
 CURATED_MEDIA = [
     SourceDocument(
@@ -151,7 +153,7 @@ def main() -> None:
                 document,
                 publisher=publisher,
                 license=document.license or "Source-linked factual summary",
-                retrieved_at=document.retrieved_at or date.today().isoformat(),
+                retrieved_at=document.retrieved_at or CORPUS_SNAPSHOT_DATE,
                 rights_status=(
                     "link_only" if document.rights_status == "unknown" else document.rights_status
                 ),
