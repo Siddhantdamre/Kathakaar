@@ -45,3 +45,9 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.10"
 strict = true
+
+# Pillow, torch and transformers are the optional "multimodal" extra and are
+# imported lazily. CI installs only ".[dev]", so tell mypy not to require them.
+[[tool.mypy.overrides]]
+module = ["PIL", "PIL.*"]
+ignore_missing_imports = true
