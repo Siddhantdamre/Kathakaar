@@ -80,8 +80,8 @@ class SiglipMultimodalEncoder:
         timeout_seconds: float = 30.0,
     ) -> None:
         try:
-            import torch  # type: ignore[import-not-found]
-            from transformers import AutoModel, AutoProcessor  # type: ignore[import-not-found]
+            import torch
+            from transformers import AutoModel, AutoProcessor
         except ImportError as exc:
             raise RuntimeError("Install kathakaar[multimodal] to use the SigLIP encoder.") from exc
 

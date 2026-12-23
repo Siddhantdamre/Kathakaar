@@ -85,7 +85,7 @@ class PostgresKnowledgeStore:
 
     def _connect(self) -> Any:
         try:
-            import psycopg  # type: ignore[import-not-found]
+            import psycopg
         except ImportError as exc:
             raise RuntimeError(
                 "Install kathakaar[production] to use PostgreSQL persistence."
