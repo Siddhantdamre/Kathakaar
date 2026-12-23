@@ -46,8 +46,8 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.10"
 strict = true
 
-# Pillow, torch and transformers are the optional "multimodal" extra and are
-# imported lazily. CI installs only ".[dev]", so tell mypy not to require them.
+# Pillow, torch and transformers (the "multimodal" extra) and psycopg (Postgres) are optional
+# and imported lazily. CI installs only ".[dev]", so tell mypy not to require them.
 [[tool.mypy.overrides]]
-module = ["PIL", "PIL.*"]
+module = ["PIL", "PIL.*", "torch", "torch.*", "transformers", "transformers.*", "psycopg", "psycopg.*"]
 ignore_missing_imports = true
