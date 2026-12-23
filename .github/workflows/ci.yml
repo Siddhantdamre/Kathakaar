@@ -33,7 +33,13 @@ jobs:
       - run: python scripts/build_knowledge_v3.py
       - run: python -m kathakaar kb-audit
       - name: Committed benchmark and knowledge files match what the scripts build
-        run: git diff --exit-code -- benchmarks knowledge
+        shell: bash
+        run: |
+          if ! git diff --exit-code --stat -- benchmarks knowledge; then
+            git diff --stat -- benchmarks knowledge | while read -r l; do echo "::error::differs: $l"; done
+            git diff -- benchmarks knowledge | head -40
+            exit 1
+          fi
       - run: python -m kathakaar fit-multimodal
       - run: python -m kathakaar validate-multimodal
 
